@@ -6,6 +6,7 @@ let rockets = [];
 let particles = [];
 let wishPoints = [];
 let yearPoints = [];
+let familyPoints = [];
 let buildings = [];
 
 const startTime = performance.now();
@@ -15,8 +16,13 @@ function resize() {
   height = canvas.height = window.innerHeight;
   horizonY = height * 0.78;
   generateBuildings();
-  wishPoints = createTextPoints("Happy New Year", horizonY * 0.34, Math.min(width * 0.085, 84));
-  yearPoints = createTextPoints("2027", horizonY * 0.62, Math.min(width * 0.18, 170));
+  wishPoints = createTextPoints("Happy New Year", horizonY * 0.28, Math.min(width * 0.08, 78));
+  yearPoints = createTextPoints("2027", horizonY * 0.54, Math.min(width * 0.16, 155));
+  familyPoints = createTextPoints(
+    "from the Karimatsenga Family",
+    horizonY * 0.74,
+    Math.min(width * 0.045, 42)
+  );
 }
 
 window.addEventListener("resize", resize);
@@ -54,7 +60,7 @@ function createTextPoints(text, centerY, fontSize) {
 
   const data = octx.getImageData(0, 0, width, height).data;
   const pts = [];
-  const step = width < 600 ? 4 : 6;
+  const step = width < 600 ? 3 : 5;
 
   for (let y = 0; y < height; y += step) {
     for (let x = 0; x < width; x += step) {
@@ -64,8 +70,8 @@ function createTextPoints(text, centerY, fontSize) {
           x,
           y,
           phase: Math.random() * Math.PI * 2,
-          size: 1.2 + Math.random() * 2.2,
-          drift: (Math.random() - 0.5) * 1.4
+          size: 1.2 + Math.random() * 2,
+          drift: (Math.random() - 0.5) * 1.2
         });
       }
     }
@@ -248,6 +254,7 @@ function drawSkylineAndWater(t) {
 function celebrate(t) {
   const wish = wishPoints;
   const year = yearPoints;
+  const family = familyPoints;
 
   ctx.fillStyle = "rgba(4, 5, 16, 0.25)";
   ctx.fillRect(0, 0, width, horizonY);
@@ -258,6 +265,7 @@ function celebrate(t) {
   if (t > 3.8) {
     glitter(wish, t, "#fff6ef");
     glitter(year, t, "#ffcf68");
+    glitter(family, t, "#fff6ef");
   }
 
   drawSkylineAndWater(t);
